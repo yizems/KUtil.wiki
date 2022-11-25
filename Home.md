@@ -435,21 +435,21 @@ fun String?.getZeroAsEmpty(blank: Boolean = true): String?
  * @param default 为null 时返回
  * @param notNull 非null如何处理
  */
-fun String?.transformNull(default: String, notNull: (String) -> String): String
+fun String?.transformNotNull(default: String, notNull: (String) -> String): String
 
 /**
  * 转换字符串,
  * @param default 为 empty 时返回
  * @param notEmpty 非 empty 如何处理
  */
-fun String?.transformEmpty(default: String, notEmpty: (String) -> String): String
+fun String?.transformNotEmpty(default: String, notEmpty: (String) -> String): String
 
 /**
  * 转换字符串
  * @param default 为 blank 时返回
  * @param notBlank 非 blank 如何处理
  */
-fun String?.transformBlank(default: String,notBlank: (String) -> String): String
+fun String?.transformNotBlank(default: String, notBlank: (String) -> String): String
 
 ```
 
@@ -480,6 +480,45 @@ object IDCardValidator {
 ```kotlin
 // return 是否符合Vin 号校验规则
 VinValidator.validatorVin(vin: String): Boolean
+```
+
+### 流/IO/ByteArray 辅助类
+
+```kotlin
+/**
+ * 写入文件,并关闭流
+ * 注意, 如果文件存在,会自动删除
+ * 如果不存在的话:会自动创建父级目录
+ * @param file 文件
+ */
+fun InputStream.writeTo(file: File)
+
+/**
+ * 判断流第一个字节是否utf8
+ *
+ *  65533 = Utf8.kt: REPLACEMENT_CODE_POINT
+ */
+fun Buffer.startUtf8(): Boolean
+
+/**
+ * 第一个字节是否utf8
+ *
+ *  65533 = Utf8.kt: REPLACEMENT_CODE_POINT
+ */
+fun ByteArray.startUtf8(): Boolean
+
+/**
+ * 利用前 64 个字节判断是否为utf8编码
+ * @return true utf8
+ */
+fun Buffer.isUtf8(): Boolean
+
+/**
+ * 利用前 64 个字节判断是否为utf8编码
+ * @return true utf8
+ */
+fun ByteArray.isUtf8(): Boolean
+
 ```
 
 ## android-context 安卓Context 工具类
@@ -601,6 +640,12 @@ val Context.appVersionName: String
 /** 获取当前应用的 [PackageInfo] */
 fun Context.getPackageInfo(flag: Int = 0, packageName: String = this.packageName)
 
+```
+
+### ResourceEx.kt
+
+```kotlin
+fun getColorCompat(@ColorRes colorId: Int): Int
 ```
 
 ### DemensEx.kt 尺寸快捷方法
